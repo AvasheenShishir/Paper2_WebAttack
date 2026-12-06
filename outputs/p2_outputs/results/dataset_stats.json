@@ -1,0 +1,142 @@
+{
+ "raw_counts_by_source": {
+  "Benign": {
+   "HttpParamsDataset": 19304,
+   "KaggleSQLi": 19537,
+   "PayloadsAllTheThings": 0,
+   "SQLiSentences": 3072,
+   "SecLists": 0,
+   "fuzzdb": 0
+  },
+  "CMDi": {
+   "HttpParamsDataset": 89,
+   "KaggleSQLi": 0,
+   "PayloadsAllTheThings": 531,
+   "SQLiSentences": 0,
+   "SecLists": 8769,
+   "fuzzdb": 145
+  },
+  "OtherInjection": {
+   "HttpParamsDataset": 0,
+   "KaggleSQLi": 0,
+   "PayloadsAllTheThings": 875,
+   "SQLiSentences": 0,
+   "SecLists": 279,
+   "fuzzdb": 209
+  },
+  "PathTraversal": {
+   "HttpParamsDataset": 290,
+   "KaggleSQLi": 0,
+   "PayloadsAllTheThings": 31067,
+   "SQLiSentences": 0,
+   "SecLists": 3751,
+   "fuzzdb": 1403
+  },
+  "SQLi": {
+   "HttpParamsDataset": 10852,
+   "KaggleSQLi": 11382,
+   "PayloadsAllTheThings": 1087,
+   "SQLiSentences": 1128,
+   "SecLists": 801,
+   "fuzzdb": 621
+  },
+  "XSS": {
+   "HttpParamsDataset": 532,
+   "KaggleSQLi": 0,
+   "PayloadsAllTheThings": 2639,
+   "SQLiSentences": 0,
+   "SecLists": 29762,
+   "fuzzdb": 795
+  }
+ },
+ "removed_conflicting_label": 1897,
+ "removed_exact_duplicates": 39980,
+ "final_class_counts": {
+  "Benign": 15000,
+  "SQLi": 15000,
+  "XSS": 10657,
+  "CMDi": 9058,
+  "PathTraversal": 15000,
+  "OtherInjection": 703
+ },
+ "final_source_counts": {
+  "PayloadsAllTheThings": 18017,
+  "SecLists": 17439,
+  "HttpParamsDataset": 16032,
+  "KaggleSQLi": 12232,
+  "SQLiSentences": 1364,
+  "fuzzdb": 334
+ },
+ "n_template_groups": 47811,
+ "cap_per_class": 15000,
+ "group_overlap_train_test": 0,
+ "split_counts": {
+  "Benign": {
+   "test": 3000,
+   "train": 10500,
+   "val": 1500
+  },
+  "CMDi": {
+   "test": 1812,
+   "train": 6340,
+   "val": 906
+  },
+  "OtherInjection": {
+   "test": 141,
+   "train": 492,
+   "val": 70
+  },
+  "PathTraversal": {
+   "test": 3000,
+   "train": 10500,
+   "val": 1500
+  },
+  "SQLi": {
+   "test": 3000,
+   "train": 10500,
+   "val": 1500
+  },
+  "XSS": {
+   "test": 2131,
+   "train": 7461,
+   "val": 1065
+  }
+ },
+ "near_dup": {
+  "n_sampled": 3000,
+  "frac_ge_0.90": 0.2683333333333333,
+  "frac_ge_0.95": 0.19466666666666665,
+  "median_nearest_sim": 0.7857922364692969,
+  "per_class_frac_ge_0.90": {
+   "Benign": 0.0,
+   "CMDi": 0.02619047619047619,
+   "OtherInjection": 0.07692307692307693,
+   "PathTraversal": 0.7751479289940828,
+   "SQLi": 0.29285714285714287,
+   "XSS": 0.12550607287449392
+  }
+ },
+ "loso": {
+  "held_out_source": "HttpParamsDataset",
+  "test_size": 16032,
+  "test_class_counts": {
+   "Benign": 8323,
+   "SQLi": 6939,
+   "XSS": 531,
+   "PathTraversal": 150,
+   "CMDi": 89
+  },
+  "train_size": 33288,
+  "val_size": 4588,
+  "purged_near_duplicates": 523,
+  "train_class_counts": {
+   "PathTraversal": 9827,
+   "XSS": 6865,
+   "CMDi": 6224,
+   "Benign": 5341,
+   "SQLi": 4539,
+   "OtherInjection": 492
+  }
+ },
+ "bert_truncation_rate": 0.020132073741172155
+}

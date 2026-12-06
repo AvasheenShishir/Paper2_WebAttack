@@ -1,0 +1,106 @@
+======================================================================
+Paper-2 pipeline  2026-12-06 21:25  device=mps  amp=False
+GPU: Apple Silicon (MPS)
+SEEDS=[42] EPOCHS=3 MAX_LEN=128 BATCH=32 LR=2e-05 QUICK=0
+Loaded existing split: 65418 rows
+split           test  train   val
+label_name                       
+Benign          3000  10500  1500
+SQLi            3000  10500  1500
+XSS             2131   7461  1065
+CMDi            1812   6340   906
+PathTraversal   3000  10500  1500
+OtherInjection   141    492    70
+near-duplicate audit: {'n_sampled': 3000, 'frac_ge_0.90': 0.2683333333333333, 'frac_ge_0.95': 0.19466666666666665, 'median_nearest_sim': 0.7857922364692969, 'per_class_frac_ge_0.90': {'Benign': 0.0, 'CMDi': 0.02619047619047619, 'OtherInjection': 0.07692307692307693, 'PathTraversal': 0.7751479289940828, 'SQLi': 0.29285714285714287, 'XSS': 0.12550607287449392}}
+
+[2] Classical baselines
+
+[3] Char-level neural baselines
+
+[4] Frozen BERT features + logistic regression (ablation: no fine-tuning)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (542 > 512). Running this sequence through the model will result in indexing errors
+BERT truncation rate at MAX_LEN=128: 0.0201
+
+[5] Fine-tuned transformers
+
+[6] Leave-one-source-out: hold out HttpParamsDataset
+  >> LOSO CharCNN: acc=0.6183 macroF1=0.4641 FPR=0.7301 DR=1.0000
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 17564.16it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+   [LOSO-stage1] epoch 1/3 train_loss=0.0756 val_loss=0.0167 val_macroF1=0.9941 (1235s)
+   [LOSO-stage1] epoch 2/3 train_loss=0.0082 val_loss=0.0087 val_macroF1=0.9962 (1162s)
+   [LOSO-stage1] epoch 3/3 train_loss=0.0011 val_loss=0.0106 val_macroF1=0.9967 (1119s)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9390.41it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+   [LOSO-stage2] epoch 1/3 train_loss=0.3463 val_loss=0.0581 val_macroF1=0.9522 (918s)
+   [LOSO-stage2] epoch 2/3 train_loss=0.0704 val_loss=0.0498 val_macroF1=0.9630 (945s)
+   [LOSO-stage2] epoch 3/3 train_loss=0.0330 val_loss=0.0504 val_macroF1=0.9580 (955s)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9016.40it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  >> LOSO TwoStage-BERT: acc=0.6691 macroF1=0.4593 FPR=0.6339 DR=0.9999
+
+[7] Tables
+                    Model  n_seeds Accuracy Macro-P Macro-R Macro-F1 Weighted-F1  MCC  AUC   FPR    DR
+              TF-IDF + NB        1    84.39   88.04   84.82    83.89       83.03 0.82 0.99 60.90 99.10
+              TF-IDF + LR        1    99.12   97.56   97.34    97.45       99.12 0.99 1.00  0.07 99.54
+             TF-IDF + SVM        1    99.18   98.11   97.07    97.57       99.18 0.99 1.00  0.03 99.54
+              TF-IDF + RF        1    98.65   98.49   95.12    96.61       98.64 0.98 1.00  0.07 98.86
+                 Char-CNN        1    99.24   97.62   97.35    97.48       99.23 0.99 1.00  0.10 99.71
+              Char-BiLSTM        1    98.67   95.75   95.88    95.81       98.67 0.98 1.00  0.10 99.46
+         Frozen BERT + LR        1    98.43   94.36   95.15    94.74       98.43 0.98 1.00  0.53 99.52
+DistilBERT (single-stage)        1    99.20   98.33   96.32    97.25       99.19 0.99 1.00  0.23 99.82
+      BERT (single-stage)        1    99.26   97.88   96.82    97.33       99.25 0.99 1.00  0.10 99.81
+Two-stage BERT (proposed)        1    99.25   97.69   96.62    97.13       99.25 0.99 1.00  0.10 99.87
+ablation: {'stage1_auc': '1.00', 'stage1_f1': '99.92', 'stage2_oracle_acc': '99.16', 'stage2_oracle_macroF1': '96.73', 'end_to_end_macroF1': '97.13', 'clean_canonicalised_macroF1': '95.36'}
+
+[8] Figures
+
+DONE. Download /Users/avasheenshishir/Desktop/Paper2_WebAttack/outputs/p2_results.zip and upload it to the chat.
+models with results: ['BERT-frozen-LR', 'BERT-single', 'CharBiLSTM', 'CharCNN', 'DistilBERT-single', 'TFIDF-LR', 'TFIDF-NB', 'TFIDF-RF', 'TFIDF-SVM', 'TwoStage-BERT']
+wrote ['macros.tex', 'novel_stats.json', 'tab_ablation.tex', 'tab_eff.tex', 'tab_loso.tex', 'tab_main.tex', 'tab_novel.tex', 'tab_perclass.tex', 'tab_robust.tex', 'tab_sources.tex', 'tab_split.tex']
+LaTeX not installed: upload the paper/conference folder to Overleaf to compile.

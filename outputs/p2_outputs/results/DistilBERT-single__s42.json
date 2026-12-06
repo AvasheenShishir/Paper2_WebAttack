@@ -1,0 +1,214 @@
+{
+ "accuracy": 0.9919749312136961,
+ "macro_precision": 0.9833314003592731,
+ "macro_recall": 0.9632093952377034,
+ "macro_f1": 0.972500323457527,
+ "weighted_precision": 0.9919091718236218,
+ "weighted_recall": 0.9919749312136961,
+ "weighted_f1": 0.9918871962243788,
+ "mcc": 0.9899239887099522,
+ "kappa": 0.9899202408295135,
+ "per_class": {
+  "Benign": {
+   "precision": 0.9940219196280305,
+   "recall": 0.9976666666666667,
+   "f1": 0.9958409582432207,
+   "support": 3000
+  },
+  "SQLi": {
+   "precision": 0.9959919839679359,
+   "recall": 0.994,
+   "f1": 0.994994994994995,
+   "support": 3000
+  },
+  "XSS": {
+   "precision": 0.9827826896230805,
+   "recall": 0.991083998122947,
+   "f1": 0.9869158878504672,
+   "support": 2131
+  },
+  "CMDi": {
+   "precision": 0.9872293170460855,
+   "recall": 0.9812362030905077,
+   "f1": 0.9842236368668696,
+   "support": 1812
+  },
+  "PathTraversal": {
+   "precision": 0.9973395410708347,
+   "recall": 0.9996666666666667,
+   "f1": 0.9985017479607124,
+   "support": 3000
+  },
+  "OtherInjection": {
+   "precision": 0.9426229508196722,
+   "recall": 0.8156028368794326,
+   "f1": 0.8745247148288974,
+   "support": 141
+  }
+ },
+ "confusion_matrix": [
+  [
+   2993,
+   1,
+   5,
+   1,
+   0,
+   0
+  ],
+  [
+   7,
+   2982,
+   1,
+   9,
+   0,
+   1
+  ],
+  [
+   6,
+   2,
+   2112,
+   5,
+   3,
+   3
+  ],
+  [
+   4,
+   3,
+   19,
+   1778,
+   5,
+   3
+  ],
+  [
+   0,
+   0,
+   0,
+   1,
+   2999,
+   0
+  ],
+  [
+   1,
+   6,
+   12,
+   7,
+   0,
+   115
+  ]
+ ],
+ "benign_fpr": 0.0023333333333333335,
+ "attack_detection_rate": 0.9982149940499802,
+ "attack_fnr": 0.0017850059500198467,
+ "binary_f1": 0.9987597360718361,
+ "type_accuracy_on_detected": 0.9920524538048877,
+ "macro_auc_ovr": 0.9990837802164831,
+ "binary_auc": 0.9997824441359249,
+ "binary_ap": 0.9999424370904516,
+ "model": "DistilBERT-single",
+ "seed": 42,
+ "train_sec": 2859.8638322353363,
+ "params": 66958086,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.33143149407791467,
+   "val_loss": 0.047190308570861816,
+   "val_macro_f1": 0.9557652732793844,
+   "sec": 907.3275480270386
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.05993308645273186,
+   "val_loss": 0.045717254281044006,
+   "val_macro_f1": 0.9614553333393858,
+   "sec": 900.385507106781
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.03236804113218247,
+   "val_loss": 0.04497309401631355,
+   "val_macro_f1": 0.9630782323366067,
+   "sec": 1047.5114092826843
+  }
+ ],
+ "latency": {
+  "bs1_ms_per_sample": 7.3027527099475265,
+  "bs1_samples_per_s": 136.93466555944565,
+  "bs64_ms_per_sample": 7.939706875040429,
+  "bs64_samples_per_s": 125.94923411387376
+ },
+ "robustness": {
+  "Clean": {
+   "detection_rate": 0.9982149940499802,
+   "type_accuracy": 0.9902816342721142,
+   "macro_f1_attacks": 0.9681507566901209
+  },
+  "URL-encode": {
+   "detection_rate": 0.9988099960333201,
+   "type_accuracy": 0.5213209044030147,
+   "macro_f1_attacks": 0.4048345372693222
+  },
+  "Double-URL": {
+   "detection_rate": 0.9987108290360968,
+   "type_accuracy": 0.5791352637842127,
+   "macro_f1_attacks": 0.4259193252165314
+  },
+  "Case-mix": {
+   "detection_rate": 0.9982149940499802,
+   "type_accuracy": 0.9902816342721142,
+   "macro_f1_attacks": 0.9681507566901209
+  },
+  "HTML-entity": {
+   "detection_rate": 0.9980166600555335,
+   "type_accuracy": 0.7541650138833796,
+   "macro_f1_attacks": 0.7217226922538402
+  },
+  "Whitespace": {
+   "detection_rate": 0.9998016660055533,
+   "type_accuracy": 0.9234430781435938,
+   "macro_f1_attacks": 0.8999216197144063
+  },
+  "Inline-comment": {
+   "detection_rate": 0.9990083300277668,
+   "type_accuracy": 0.9435739785799286,
+   "macro_f1_attacks": 0.9292194196645683
+  }
+ },
+ "robustness_canonicalised": {
+  "Clean": {
+   "detection_rate": 0.9940499801666005,
+   "type_accuracy": 0.9781832606108687,
+   "macro_f1_attacks": 0.9514642585564239
+  },
+  "URL-encode": {
+   "detection_rate": 0.9940499801666005,
+   "type_accuracy": 0.9781832606108687,
+   "macro_f1_attacks": 0.9514642585564239
+  },
+  "Double-URL": {
+   "detection_rate": 0.9953391511305038,
+   "type_accuracy": 0.9812574375247918,
+   "macro_f1_attacks": 0.9544976627751728
+  },
+  "Case-mix": {
+   "detection_rate": 0.9940499801666005,
+   "type_accuracy": 0.9780840936136453,
+   "macro_f1_attacks": 0.951364720480593
+  },
+  "HTML-entity": {
+   "detection_rate": 0.9942483141610472,
+   "type_accuracy": 0.978282427608092,
+   "macro_f1_attacks": 0.9514692901674368
+  },
+  "Whitespace": {
+   "detection_rate": 0.9941491471638239,
+   "type_accuracy": 0.9781832606108687,
+   "macro_f1_attacks": 0.9514279717714512
+  },
+  "Inline-comment": {
+   "detection_rate": 0.9940499801666005,
+   "type_accuracy": 0.9781832606108687,
+   "macro_f1_attacks": 0.9514642585564239
+  }
+ }
+}

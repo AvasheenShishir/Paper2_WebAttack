@@ -1,0 +1,196 @@
+{
+ "accuracy": 0.9867013145826964,
+ "macro_precision": 0.9574824560425235,
+ "macro_recall": 0.9588216738535803,
+ "macro_f1": 0.9581099614610956,
+ "weighted_precision": 0.9867545735788456,
+ "weighted_recall": 0.9867013145826964,
+ "weighted_f1": 0.9866957622458845,
+ "mcc": 0.9833139642572258,
+ "kappa": 0.9832980503519673,
+ "per_class": {
+  "Benign": {
+   "precision": 0.9823008849557522,
+   "recall": 0.999,
+   "f1": 0.9905800694100149,
+   "support": 3000
+  },
+  "SQLi": {
+   "precision": 0.9966397849462365,
+   "recall": 0.9886666666666667,
+   "f1": 0.9926372155287818,
+   "support": 3000
+  },
+  "XSS": {
+   "precision": 0.9829706717123936,
+   "recall": 0.9751290473955889,
+   "f1": 0.9790341578327444,
+   "support": 2131
+  },
+  "CMDi": {
+   "precision": 0.9820728291316526,
+   "recall": 0.967439293598234,
+   "f1": 0.9747011398387545,
+   "support": 1812
+  },
+  "PathTraversal": {
+   "precision": 0.9953550099535501,
+   "recall": 1.0,
+   "f1": 0.9976720984369803,
+   "support": 3000
+  },
+  "OtherInjection": {
+   "precision": 0.8055555555555556,
+   "recall": 0.8226950354609929,
+   "f1": 0.8140350877192982,
+   "support": 141
+  }
+ },
+ "confusion_matrix": [
+  [
+   2997,
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   14,
+   2966,
+   4,
+   15,
+   0,
+   1
+  ],
+  [
+   23,
+   3,
+   2078,
+   9,
+   3,
+   15
+  ],
+  [
+   14,
+   2,
+   22,
+   1753,
+   10,
+   11
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   3000,
+   0
+  ],
+  [
+   3,
+   5,
+   9,
+   7,
+   1,
+   116
+  ]
+ ],
+ "benign_fpr": 0.001,
+ "attack_detection_rate": 0.9946449821499405,
+ "attack_fnr": 0.00535501785005954,
+ "binary_f1": 0.9971665755331311,
+ "type_accuracy_on_detected": 0.9883349950149551,
+ "macro_auc_ovr": 0.9984336255915226,
+ "binary_auc": 0.9995529882321829,
+ "binary_ap": 0.999879265634357,
+ "model": "CharBiLSTM",
+ "seed": 42,
+ "train_sec": 360.03792786598206,
+ "params": 605446,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.3168969828527014,
+   "val_macro_f1": 0.9085754525382578
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.09990519242940364,
+   "val_macro_f1": 0.9175343179972049
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.07130858136270893,
+   "val_macro_f1": 0.9330248114148207
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.050525946257364604,
+   "val_macro_f1": 0.9484235152769025
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.035323091468758346,
+   "val_macro_f1": 0.9558975653323415
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.026287887741025136,
+   "val_macro_f1": 0.9543254022852606
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.02013674502822933,
+   "val_macro_f1": 0.9504343070029794
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.01694385908112895,
+   "val_macro_f1": 0.9539766296250698
+  }
+ ],
+ "latency": {
+  "bs1_ms_per_sample": 13.668324164900696,
+  "bs1_samples_per_s": 73.16185861086981,
+  "bs64_ms_per_sample": 0.6260672949429136,
+  "bs64_samples_per_s": 1597.2723828213748
+ },
+ "robustness": {
+  "Clean": {
+   "detection_rate": 0.9946449821499405,
+   "type_accuracy": 0.9830424434748116,
+   "macro_f1_attacks": 0.9522895516452987
+  },
+  "URL-encode": {
+   "detection_rate": 0.9864141213804046,
+   "type_accuracy": 0.5689210630702103,
+   "macro_f1_attacks": 0.4615822380151616
+  },
+  "Double-URL": {
+   "detection_rate": 0.6298095993653312,
+   "type_accuracy": 0.5045616818722729,
+   "macro_f1_attacks": 0.46170068709192896
+  },
+  "Case-mix": {
+   "detection_rate": 0.9864141213804046,
+   "type_accuracy": 0.9582506941689806,
+   "macro_f1_attacks": 0.9131065729851425
+  },
+  "HTML-entity": {
+   "detection_rate": 0.9956366521221738,
+   "type_accuracy": 0.800476001586672,
+   "macro_f1_attacks": 0.7207072739901668
+  },
+  "Whitespace": {
+   "detection_rate": 0.9904799682665609,
+   "type_accuracy": 0.9144188813962714,
+   "macro_f1_attacks": 0.8561848529635068
+  },
+  "Inline-comment": {
+   "detection_rate": 0.9975208250694169,
+   "type_accuracy": 0.8232844109480365,
+   "macro_f1_attacks": 0.7538464985947079
+  }
+ }
+}

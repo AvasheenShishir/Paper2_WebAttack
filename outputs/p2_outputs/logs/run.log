@@ -1,0 +1,160 @@
+======================================================================
+Paper-2 pipeline  2026-12-05 21:02  device=cpu  amp=False
+SEEDS=[42, 13, 7] EPOCHS=3 MAX_LEN=128 BATCH=32 LR=2e-05 QUICK=0
+[1] Building dataset ...
+split           test  train   val
+label_name                       
+Benign          3000  10500  1500
+SQLi            3000  10500  1500
+XSS             2131   7461  1065
+CMDi            1812   6340   906
+PathTraversal   3000  10500  1500
+OtherInjection   141    492    70
+[1b] Near-duplicate audit ...
+near-duplicate audit: {'n_sampled': 3000, 'frac_ge_0.90': 0.2683333333333333, 'frac_ge_0.95': 0.19466666666666665, 'median_nearest_sim': 0.7857922364692969, 'per_class_frac_ge_0.90': {'Benign': 0.0, 'CMDi': 0.02619047619047619, 'OtherInjection': 0.07692307692307693, 'PathTraversal': 0.7751479289940828, 'SQLi': 0.29285714285714287, 'XSS': 0.12550607287449392}}
+
+[2] Classical baselines
+  >> TFIDF-SVM seed=42: acc=0.9918 macroF1=0.9757 FPR=0.0003 DR=0.9954
+  >> TFIDF-LR seed=42: acc=0.9912 macroF1=0.9745 FPR=0.0007 DR=0.9954
+  >> TFIDF-NB seed=42: acc=0.8439 macroF1=0.8389 FPR=0.6090 DR=0.9910
+  >> TFIDF-RF seed=42: acc=0.9865 macroF1=0.9661 FPR=0.0007 DR=0.9886
+
+[3] Char-level neural baselines
+
+[4] Frozen BERT features + logistic regression (ablation: no fine-tuning)
+
+[5] Fine-tuned transformers
+
+[6] Leave-one-source-out: hold out HttpParamsDataset
+  >> LOSO TFIDF-SVM: acc=0.6198 macroF1=0.5649 FPR=0.7294 DR=1.0000
+
+[7] Tables
+       Model  n_seeds Accuracy Macro-P Macro-R Macro-F1 Weighted-F1  MCC  AUC   FPR    DR
+ TF-IDF + NB        1    84.39   88.04   84.82    83.89       83.03 0.82 0.99 60.90 99.10
+ TF-IDF + LR        1    99.12   97.56   97.34    97.45       99.12 0.99 1.00  0.07 99.54
+TF-IDF + SVM        1    99.18   98.11   97.07    97.57       99.18 0.99 1.00  0.03 99.54
+ TF-IDF + RF        1    98.65   98.49   95.12    96.61       98.64 0.98 1.00  0.07 98.86
+
+[8] Figures
+
+DONE. Download /home/claude/p2/cpu_out/p2_results.zip and upload it to the chat.
+======================================================================
+Paper-2 pipeline  2026-12-06 13:26  device=mps  amp=False
+GPU: Apple Silicon (MPS)
+SEEDS=[42] EPOCHS=3 MAX_LEN=128 BATCH=32 LR=2e-05 QUICK=0
+Loaded existing split: 65418 rows
+split           test  train   val
+label_name                       
+Benign          3000  10500  1500
+SQLi            3000  10500  1500
+XSS             2131   7461  1065
+CMDi            1812   6340   906
+PathTraversal   3000  10500  1500
+OtherInjection   141    492    70
+near-duplicate audit: {'n_sampled': 3000, 'frac_ge_0.90': 0.2683333333333333, 'frac_ge_0.95': 0.19466666666666665, 'median_nearest_sim': 0.7857922364692969, 'per_class_frac_ge_0.90': {'Benign': 0.0, 'CMDi': 0.02619047619047619, 'OtherInjection': 0.07692307692307693, 'PathTraversal': 0.7751479289940828, 'SQLi': 0.29285714285714287, 'XSS': 0.12550607287449392}}
+
+[2] Classical baselines
+
+[3] Char-level neural baselines
+  >> CharCNN seed=42: acc=0.9924 macroF1=0.9748 FPR=0.0010 DR=0.9971
+  >> CharBiLSTM seed=42: acc=0.9867 macroF1=0.9581 FPR=0.0010 DR=0.9946
+
+[4] Frozen BERT features + logistic regression (ablation: no fine-tuning)
+  >> BERT-frozen-LR seed=42: acc=0.9843 macroF1=0.9474 FPR=0.0053 DR=0.9952
+BERT truncation rate at MAX_LEN=128: 0.0201
+
+[5] Fine-tuned transformers
+   [DistilBERT-single] epoch 1/3 train_loss=0.3314 val_loss=0.0472 val_macroF1=0.9558 (907s)
+   [DistilBERT-single] epoch 2/3 train_loss=0.0599 val_loss=0.0457 val_macroF1=0.9615 (900s)
+   [DistilBERT-single] epoch 3/3 train_loss=0.0324 val_loss=0.0450 val_macroF1=0.9631 (1048s)
+  >> DistilBERT-single seed=42: acc=0.9920 macroF1=0.9725 FPR=0.0023 DR=0.9982
+   [BERT-single] epoch 1/3 train_loss=0.3390 val_loss=0.0516 val_macroF1=0.9580 (1832s)
+   [BERT-single] epoch 2/3 train_loss=0.0673 val_loss=0.0513 val_macroF1=0.9537 (1787s)
+   [BERT-single] epoch 3/3 train_loss=0.0299 val_loss=0.0428 val_macroF1=0.9590 (1736s)
+  >> BERT-single seed=42: acc=0.9926 macroF1=0.9733 FPR=0.0010 DR=0.9981
+   [stage1] epoch 1/3 train_loss=0.0688 val_loss=0.0122 val_macroF1=0.9965 (1584s)
+   [stage1] epoch 2/3 train_loss=0.0069 val_loss=0.0114 val_macroF1=0.9974 (1668s)
+   [stage1] epoch 3/3 train_loss=0.0020 val_loss=0.0110 val_macroF1=0.9976 (1628s)
+======================================================================
+Paper-2 pipeline  2026-12-06 18:24  device=mps  amp=False
+GPU: Apple Silicon (MPS)
+SEEDS=[42] EPOCHS=3 MAX_LEN=128 BATCH=32 LR=2e-05 QUICK=0
+Loaded existing split: 65418 rows
+split           test  train   val
+label_name                       
+Benign          3000  10500  1500
+SQLi            3000  10500  1500
+XSS             2131   7461  1065
+CMDi            1812   6340   906
+PathTraversal   3000  10500  1500
+OtherInjection   141    492    70
+near-duplicate audit: {'n_sampled': 3000, 'frac_ge_0.90': 0.2683333333333333, 'frac_ge_0.95': 0.19466666666666665, 'median_nearest_sim': 0.7857922364692969, 'per_class_frac_ge_0.90': {'Benign': 0.0, 'CMDi': 0.02619047619047619, 'OtherInjection': 0.07692307692307693, 'PathTraversal': 0.7751479289940828, 'SQLi': 0.29285714285714287, 'XSS': 0.12550607287449392}}
+
+[2] Classical baselines
+
+[3] Char-level neural baselines
+
+[4] Frozen BERT features + logistic regression (ablation: no fine-tuning)
+BERT truncation rate at MAX_LEN=128: 0.0201
+
+[5] Fine-tuned transformers
+   [stage1] epoch 1/3 train_loss=0.0689 val_loss=0.0116 val_macroF1=0.9976 (1596s)
+   [stage1] epoch 2/3 train_loss=0.0069 val_loss=0.0094 val_macroF1=0.9981 (1731s)
+   [stage1] epoch 3/3 train_loss=0.0020 val_loss=0.0113 val_macroF1=0.9976 (1832s)
+   [stage2] epoch 1/3 train_loss=0.3213 val_loss=0.0491 val_macroF1=0.9448 (1370s)
+   [stage2] epoch 2/3 train_loss=0.0574 val_loss=0.0424 val_macroF1=0.9609 (1350s)
+   [stage2] epoch 3/3 train_loss=0.0232 val_loss=0.0464 val_macroF1=0.9530 (1421s)
+  >> TwoStage-BERT seed=42: acc=0.9925 macroF1=0.9713 FPR=0.0010 DR=0.9987
+
+[6] Leave-one-source-out: hold out HttpParamsDataset
+======================================================================
+Paper-2 pipeline  2026-12-06 21:25  device=mps  amp=False
+GPU: Apple Silicon (MPS)
+SEEDS=[42] EPOCHS=3 MAX_LEN=128 BATCH=32 LR=2e-05 QUICK=0
+Loaded existing split: 65418 rows
+split           test  train   val
+label_name                       
+Benign          3000  10500  1500
+SQLi            3000  10500  1500
+XSS             2131   7461  1065
+CMDi            1812   6340   906
+PathTraversal   3000  10500  1500
+OtherInjection   141    492    70
+near-duplicate audit: {'n_sampled': 3000, 'frac_ge_0.90': 0.2683333333333333, 'frac_ge_0.95': 0.19466666666666665, 'median_nearest_sim': 0.7857922364692969, 'per_class_frac_ge_0.90': {'Benign': 0.0, 'CMDi': 0.02619047619047619, 'OtherInjection': 0.07692307692307693, 'PathTraversal': 0.7751479289940828, 'SQLi': 0.29285714285714287, 'XSS': 0.12550607287449392}}
+
+[2] Classical baselines
+
+[3] Char-level neural baselines
+
+[4] Frozen BERT features + logistic regression (ablation: no fine-tuning)
+BERT truncation rate at MAX_LEN=128: 0.0201
+
+[5] Fine-tuned transformers
+
+[6] Leave-one-source-out: hold out HttpParamsDataset
+  >> LOSO CharCNN: acc=0.6183 macroF1=0.4641 FPR=0.7301 DR=1.0000
+   [LOSO-stage1] epoch 1/3 train_loss=0.0756 val_loss=0.0167 val_macroF1=0.9941 (1235s)
+   [LOSO-stage1] epoch 2/3 train_loss=0.0082 val_loss=0.0087 val_macroF1=0.9962 (1162s)
+   [LOSO-stage1] epoch 3/3 train_loss=0.0011 val_loss=0.0106 val_macroF1=0.9967 (1119s)
+   [LOSO-stage2] epoch 1/3 train_loss=0.3463 val_loss=0.0581 val_macroF1=0.9522 (918s)
+   [LOSO-stage2] epoch 2/3 train_loss=0.0704 val_loss=0.0498 val_macroF1=0.9630 (945s)
+   [LOSO-stage2] epoch 3/3 train_loss=0.0330 val_loss=0.0504 val_macroF1=0.9580 (955s)
+  >> LOSO TwoStage-BERT: acc=0.6691 macroF1=0.4593 FPR=0.6339 DR=0.9999
+
+[7] Tables
+                    Model  n_seeds Accuracy Macro-P Macro-R Macro-F1 Weighted-F1  MCC  AUC   FPR    DR
+              TF-IDF + NB        1    84.39   88.04   84.82    83.89       83.03 0.82 0.99 60.90 99.10
+              TF-IDF + LR        1    99.12   97.56   97.34    97.45       99.12 0.99 1.00  0.07 99.54
+             TF-IDF + SVM        1    99.18   98.11   97.07    97.57       99.18 0.99 1.00  0.03 99.54
+              TF-IDF + RF        1    98.65   98.49   95.12    96.61       98.64 0.98 1.00  0.07 98.86
+                 Char-CNN        1    99.24   97.62   97.35    97.48       99.23 0.99 1.00  0.10 99.71
+              Char-BiLSTM        1    98.67   95.75   95.88    95.81       98.67 0.98 1.00  0.10 99.46
+         Frozen BERT + LR        1    98.43   94.36   95.15    94.74       98.43 0.98 1.00  0.53 99.52
+DistilBERT (single-stage)        1    99.20   98.33   96.32    97.25       99.19 0.99 1.00  0.23 99.82
+      BERT (single-stage)        1    99.26   97.88   96.82    97.33       99.25 0.99 1.00  0.10 99.81
+Two-stage BERT (proposed)        1    99.25   97.69   96.62    97.13       99.25 0.99 1.00  0.10 99.87
+ablation: {'stage1_auc': '1.00', 'stage1_f1': '99.92', 'stage2_oracle_acc': '99.16', 'stage2_oracle_macroF1': '96.73', 'end_to_end_macroF1': '97.13', 'clean_canonicalised_macroF1': '95.36'}
+
+[8] Figures
+
+DONE. Download /Users/avasheenshishir/Desktop/Paper2_WebAttack/outputs/p2_results.zip and upload it to the chat.

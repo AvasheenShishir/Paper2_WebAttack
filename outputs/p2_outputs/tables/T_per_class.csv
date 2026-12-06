@@ -1,0 +1,25 @@
+Model,Class,Precision,Recall,F1,Support
+TF-IDF + SVM,Benign,98.49,99.97,99.22,3000
+TF-IDF + SVM,SQLi,99.67,99.37,99.52,3000
+TF-IDF + SVM,XSS,99.29,98.45,98.87,2131
+TF-IDF + SVM,CMDi,99.22,98.18,98.70,1812
+TF-IDF + SVM,PathTraversal,99.60,99.93,99.77,3000
+TF-IDF + SVM,OtherInjection,92.42,86.52,89.38,141
+Char-CNN,Benign,99.04,99.90,99.47,3000
+Char-CNN,SQLi,99.73,99.50,99.62,3000
+Char-CNN,XSS,99.01,98.78,98.90,2131
+Char-CNN,CMDi,99.00,98.12,98.56,1812
+Char-CNN,PathTraversal,99.70,99.83,99.77,3000
+Char-CNN,OtherInjection,89.21,87.94,88.57,141
+BERT (single-stage),Benign,99.37,99.90,99.63,3000
+BERT (single-stage),SQLi,99.50,99.33,99.42,3000
+BERT (single-stage),XSS,99.11,99.20,99.16,2131
+BERT (single-stage),CMDi,98.78,98.07,98.42,1812
+BERT (single-stage),PathTraversal,99.67,100.00,99.83,3000
+BERT (single-stage),OtherInjection,90.84,84.40,87.50,141
+Two-stage BERT (proposed),Benign,99.57,99.90,99.73,3000
+Two-stage BERT (proposed),SQLi,99.67,99.20,99.43,3000
+Two-stage BERT (proposed),XSS,98.83,99.30,99.06,2131
+Two-stage BERT (proposed),CMDi,98.24,98.45,98.35,1812
+Two-stage BERT (proposed),PathTraversal,99.83,99.87,99.85,3000
+Two-stage BERT (proposed),OtherInjection,90.00,82.98,86.35,141

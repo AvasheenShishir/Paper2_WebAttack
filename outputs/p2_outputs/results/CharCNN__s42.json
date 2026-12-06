@@ -1,0 +1,196 @@
+{
+ "accuracy": 0.9923570773463772,
+ "macro_precision": 0.9761556395197918,
+ "macro_recall": 0.9734668859772423,
+ "macro_f1": 0.9747968863972657,
+ "weighted_precision": 0.9923430812683761,
+ "weighted_recall": 0.9923570773463772,
+ "weighted_f1": 0.9923420268082108,
+ "mcc": 0.9904055767404706,
+ "kappa": 0.990401826252823,
+ "per_class": {
+  "Benign": {
+   "precision": 0.9904163912756113,
+   "recall": 0.999,
+   "f1": 0.9946896780617325,
+   "support": 3000
+  },
+  "SQLi": {
+   "precision": 0.9973270965586368,
+   "recall": 0.995,
+   "f1": 0.9961621892207575,
+   "support": 3000
+  },
+  "XSS": {
+   "precision": 0.9901222953904045,
+   "recall": 0.9877991553261379,
+   "f1": 0.9889593610523844,
+   "support": 2131
+  },
+  "CMDi": {
+   "precision": 0.9899777282850779,
+   "recall": 0.9812362030905077,
+   "f1": 0.9855875831485588,
+   "support": 1812
+  },
+  "PathTraversal": {
+   "precision": 0.9970039946737683,
+   "recall": 0.9983333333333333,
+   "f1": 0.9976682211858761,
+   "support": 3000
+  },
+  "OtherInjection": {
+   "precision": 0.8920863309352518,
+   "recall": 0.8794326241134752,
+   "f1": 0.8857142857142857,
+   "support": 141
+  }
+ },
+ "confusion_matrix": [
+  [
+   2997,
+   1,
+   2,
+   0,
+   0,
+   0
+  ],
+  [
+   7,
+   2985,
+   0,
+   7,
+   0,
+   1
+  ],
+  [
+   11,
+   1,
+   2105,
+   3,
+   2,
+   9
+  ],
+  [
+   8,
+   2,
+   12,
+   1778,
+   7,
+   5
+  ],
+  [
+   0,
+   0,
+   3,
+   2,
+   2995,
+   0
+  ],
+  [
+   3,
+   4,
+   4,
+   6,
+   0,
+   124
+  ]
+ ],
+ "benign_fpr": 0.001,
+ "attack_detection_rate": 0.9971241570805236,
+ "attack_fnr": 0.0028758429194764012,
+ "binary_f1": 0.9984112799126204,
+ "type_accuracy_on_detected": 0.9932371954251616,
+ "macro_auc_ovr": 0.9991030402471296,
+ "binary_auc": 0.9997633214332935,
+ "binary_ap": 0.9999356676733461,
+ "model": "CharCNN",
+ "seed": 42,
+ "train_sec": 49.287935972213745,
+ "params": 134022,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.25391956561978624,
+   "val_macro_f1": 0.9224251086478924
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.07895987657259242,
+   "val_macro_f1": 0.9578833756064257
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.05532651708257134,
+   "val_macro_f1": 0.9593720986084922
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.028426263775420478,
+   "val_macro_f1": 0.9528428283767952
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.030680617663399284,
+   "val_macro_f1": 0.9579229741989397
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.018442115782164148,
+   "val_macro_f1": 0.9608377822727103
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.016782061551694847,
+   "val_macro_f1": 0.9640432635504816
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.011474307774055902,
+   "val_macro_f1": 0.9639788318105519
+  }
+ ],
+ "latency": {
+  "bs1_ms_per_sample": 0.44650270996498875,
+  "bs1_samples_per_s": 2239.6280642471625,
+  "bs64_ms_per_sample": 0.04953791998559609,
+  "bs64_samples_per_s": 20186.556082507406
+ },
+ "robustness": {
+  "Clean": {
+   "detection_rate": 0.9971241570805236,
+   "type_accuracy": 0.9903808012693376,
+   "macro_f1_attacks": 0.9709445469562908
+  },
+  "URL-encode": {
+   "detection_rate": 0.9981158270527568,
+   "type_accuracy": 0.7452399841332804,
+   "macro_f1_attacks": 0.6463058477991125
+  },
+  "Double-URL": {
+   "detection_rate": 0.9972233240777469,
+   "type_accuracy": 0.8770329234430781,
+   "macro_f1_attacks": 0.7709203579920176
+  },
+  "Case-mix": {
+   "detection_rate": 0.9931574771915906,
+   "type_accuracy": 0.9634073780245934,
+   "macro_f1_attacks": 0.9295743451849638
+  },
+  "HTML-entity": {
+   "detection_rate": 0.9971241570805236,
+   "type_accuracy": 0.8948829829432765,
+   "macro_f1_attacks": 0.8588332990451782
+  },
+  "Whitespace": {
+   "detection_rate": 0.9984133280444268,
+   "type_accuracy": 0.9617215390717969,
+   "macro_f1_attacks": 0.937996678408965
+  },
+  "Inline-comment": {
+   "detection_rate": 0.9978183260610869,
+   "type_accuracy": 0.9689607298690995,
+   "macro_f1_attacks": 0.9427136244810438
+  }
+ }
+}

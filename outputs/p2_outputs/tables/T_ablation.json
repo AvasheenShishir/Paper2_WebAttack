@@ -1,0 +1,8 @@
+{
+ "stage1_auc": "1.00",
+ "stage1_f1": "99.92",
+ "stage2_oracle_acc": "99.16",
+ "stage2_oracle_macroF1": "96.73",
+ "end_to_end_macroF1": "97.13",
+ "clean_canonicalised_macroF1": "95.36"
+}

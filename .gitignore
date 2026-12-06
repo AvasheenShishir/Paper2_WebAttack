@@ -1,0 +1,12 @@
+# Python environment (rebuild with ./setup.sh)
+.venv/
+__pycache__/
+*.pyc
+# Fine-tuned BERT checkpoints (~440 MB each; over GitHub's 100 MB file limit)
+outputs/p2_checkpoints/
+# Bundle duplicating outputs/p2_outputs, and smoke-test scratch output
+outputs/p2_results.zip
+outputs/smoke_test/
+# OS / tool files
+.DS_Store
+.claude/

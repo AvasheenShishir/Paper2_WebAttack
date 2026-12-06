@@ -1,0 +1,154 @@
+{
+ "accuracy": 0.9912106389483338,
+ "macro_precision": 0.9756496816430492,
+ "macro_recall": 0.9734202053768959,
+ "macro_f1": 0.9745137351637808,
+ "weighted_precision": 0.9912269264094177,
+ "weighted_recall": 0.9912106389483338,
+ "weighted_f1": 0.9911965802212584,
+ "mcc": 0.9889718497260066,
+ "kappa": 0.9889607318383438,
+ "per_class": {
+  "Benign": {
+   "precision": 0.9848883048620236,
+   "recall": 0.9993333333333333,
+   "f1": 0.9920582395764395,
+   "support": 3000
+  },
+  "SQLi": {
+   "precision": 0.9966566365763958,
+   "recall": 0.9936666666666667,
+   "f1": 0.9951594057753297,
+   "support": 3000
+  },
+  "XSS": {
+   "precision": 0.9924026590693258,
+   "recall": 0.980760206475833,
+   "f1": 0.9865470852017937,
+   "support": 2131
+  },
+  "CMDi": {
+   "precision": 0.9910813823857302,
+   "recall": 0.9812362030905077,
+   "f1": 0.9861342207432058,
+   "support": 1812
+  },
+  "PathTraversal": {
+   "precision": 0.996011964107677,
+   "recall": 0.999,
+   "f1": 0.9975037443834248,
+   "support": 3000
+  },
+  "OtherInjection": {
+   "precision": 0.8928571428571429,
+   "recall": 0.8865248226950354,
+   "f1": 0.8896797153024911,
+   "support": 141
+  }
+ },
+ "confusion_matrix": [
+  [
+   2998,
+   1,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   10,
+   2981,
+   0,
+   7,
+   0,
+   2
+  ],
+  [
+   26,
+   3,
+   2090,
+   3,
+   2,
+   7
+  ],
+  [
+   5,
+   1,
+   12,
+   1778,
+   10,
+   6
+  ],
+  [
+   1,
+   0,
+   1,
+   1,
+   2997,
+   0
+  ],
+  [
+   4,
+   5,
+   3,
+   4,
+   0,
+   125
+  ]
+ ],
+ "benign_fpr": 0.0006666666666666666,
+ "attack_detection_rate": 0.9954383181277271,
+ "attack_fnr": 0.004561681872272905,
+ "binary_f1": 0.9976147883124628,
+ "type_accuracy_on_detected": 0.9933253636182506,
+ "macro_auc_ovr": 0.9990241686526554,
+ "binary_auc": 0.9996951275948697,
+ "binary_ap": 0.9999180047736249,
+ "model": "TFIDF-LR",
+ "seed": 42,
+ "train_sec": 12.736279964447021,
+ "params": 600000,
+ "latency": {
+  "bs1_ms_per_sample": 0.5106179599999905,
+  "bs1_samples_per_s": 1958.411333592768,
+  "bs64_ms_per_sample": 0.09933816999989631,
+  "bs64_samples_per_s": 10066.623937214103
+ },
+ "robustness": {
+  "Clean": {
+   "detection_rate": 0.9954383181277271,
+   "type_accuracy": 0.9887941293137644,
+   "macro_f1_attacks": 0.9710927708897905
+  },
+  "URL-encode": {
+   "detection_rate": 0.9805632685442285,
+   "type_accuracy": 0.745735819119397,
+   "macro_f1_attacks": 0.6638393553313886
+  },
+  "Double-URL": {
+   "detection_rate": 0.8501586671955573,
+   "type_accuracy": 0.7925426418088061,
+   "macro_f1_attacks": 0.7476524832992546
+  },
+  "Case-mix": {
+   "detection_rate": 0.9954383181277271,
+   "type_accuracy": 0.9887941293137644,
+   "macro_f1_attacks": 0.9710927708897905
+  },
+  "HTML-entity": {
+   "detection_rate": 0.9962316541055137,
+   "type_accuracy": 0.9002380007933359,
+   "macro_f1_attacks": 0.8571983125854841
+  },
+  "Whitespace": {
+   "detection_rate": 0.9869099563665212,
+   "type_accuracy": 0.9576556921856406,
+   "macro_f1_attacks": 0.9419793966150822
+  },
+  "Inline-comment": {
+   "detection_rate": 0.996330821102737,
+   "type_accuracy": 0.9851249504165014,
+   "macro_f1_attacks": 0.9619637046487026
+  }
+ }
+}
