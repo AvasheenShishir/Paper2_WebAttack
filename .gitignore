@@ -10,3 +10,7 @@ outputs/smoke_test/
 # OS / tool files
 .DS_Store
 .claude/
+
+# Kept local only (not for the public repo)
+docs/original_draft_Vulnerability2.pdf
+vikas2.pdf
