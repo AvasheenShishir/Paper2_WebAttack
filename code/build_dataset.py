@@ -17,7 +17,7 @@ Sources (all public)
   SecLists (Fuzzing)  github.com/danielmiessler/SecLists
   FuzzDB              github.com/fuzzdb-project/fuzzdb
   Kaggle SQLi         Modified_SQL_Dataset.csv  (sid321axn, uploaded by the user)
-  SQLi sentences      sqli.csv                  (uploaded by the user)
+  SQLi sentences      sqli.csv                  (Kaggle, syedsaqlainhussain/sql-injection-dataset; uploaded by the user)
 
 Every sample keeps a `source` tag so that leave-one-source-out experiments
 and provenance tables can be produced later.

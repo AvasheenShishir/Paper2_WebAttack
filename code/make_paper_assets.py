@@ -69,7 +69,7 @@ srcrows = [("HttpParamsDataset", "\\cite{httpparams}", "CSIC~2010 benign values;
            ("SecLists", "\\cite{seclists}", "Fuzzing lists (XSS, LFI, commix, SSTI)"),
            ("fuzzdb", "\\cite{fuzzdb}", "Attack-pattern dictionaries"),
            ("KaggleSQLi", "\\cite{kagglesqli}", "SQL statements and injections"),
-           ("SQLiSentences", "\\todo{cite source}", "Natural-language text and injections")]
+           ("SQLiSentences", "\\cite{kagglesqlisent}", "Natural-language text and injections")]
 pretty_src = {"KaggleSQLi": "Kaggle SQLi", "SQLiSentences": "SQLi sentences", "fuzzdb": "FuzzDB"}
 with open(os.path.join(GEN, "tab_sources.tex"), "w") as f:
     for k, c, o in srcrows:
